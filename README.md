@@ -26,12 +26,6 @@ The benefit of this package over [synckit](https://github.com/un-ts/synckit), [a
 npm install @kaciras/deasync
 ```
 
-For OS has no suitable prebuilt binary, you can build it with [node-gyp](https://github.com/nodejs/node-gyp):
-
-```shell
-cd node_modules/@kaciras/deasync && node-gyp rebuild
-```
-
 ### `deasync(function)`
 
 Generic wrapper of async function with conventional API signature `function(...args, (error, result) => {})`. Returns `result` and throws `error` as exception if not null.
@@ -98,6 +92,17 @@ asyncFunction(p1, res => {
 });
 require('deasync').loopWhile(() => !done);
 // data is now populated
+```
+
+## Development
+
+You need [node-gyp](https://github.com/nodejs/node-gyp) to build the addon:
+
+```shell
+git clone https://github.com/Kaciras/deasync.git
+cd deasync
+node-gyp rebuild
+npm run compile:ts
 ```
 
 ## Recommendation
